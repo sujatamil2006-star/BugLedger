@@ -1,0 +1,16 @@
+const AppError = require('../utils/AppError');
+
+/**
+ * Handles requests that do not match any registered route.
+ */
+function notFound(req, _res, next) {
+  next(
+    new AppError(
+      `Route not found: ${req.method} ${req.originalUrl}`,
+      404,
+      'NOT_FOUND'
+    )
+  );
+}
+
+module.exports = notFound;
